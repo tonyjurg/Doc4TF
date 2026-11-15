@@ -1,7 +1,7 @@
 {
   "repo_notes": [
     {
-      "content": ""
+      "content": "Doc4TF is a Jupyter Notebook-based Python tool by Tony Jurg (Vrije Universiteit Amsterdam, ORCID 0000-0002-0343-1346) that automatically generates hyperlinked documentation for any Text-Fabric dataset directly from its actual data and embedded metadata. Current version is 0.5.2 (July 2024). Primary artifact is CreateFeatureDoc.ipynb; a secondary notebook tools/determineDeltaBetweenVersions.ipynb compares two TF datasets. Output is Markdown (Text-Fabric standard) or HTML. Example results/ directory contains a full documentation set generated for the Nestle 1904 Greek New Testament. Licensed under CC BY 4.0 with DOI 10.5281/zenodo.12705876. GitHub Pages site lives under docs/ using the minimal Jekyll theme. Repository also keeps previous notebook versions, tests, and a descriptive PDF."
     }
   ],
   "pages": [
@@ -10,7 +10,7 @@
       "purpose": "High-level introduction to Doc4TF: what it is, why it exists, its key capabilities, and how the repository is organized. Links to all major child sections.",
       "page_notes": [
         {
-          "content": ""
+          "content": "Doc4TF (https://github.com/tonyjurg/Doc4TF) is a Jupyter Notebook containing Python code that generates a complete, fully hyperlinked documentation set for any Text-Fabric dataset from the data itself. It produces (1) one detailed page per feature and (2) four index pages sorted by feature name, node type, data type, and feature type (node vs edge). It serves as a starting point for new documentation, a substitute when documentation is missing, or a validation tool against existing docs. The tool is provided as-is under CC BY 4.0. Live documentation site: https://tonyjurg.github.io/Doc4TF/. Author: Tony Jurg, VU Amsterdam."
         }
       ]
     },
@@ -20,7 +20,7 @@
       "parent": "Overview",
       "page_notes": [
         {
-          "content": ""
+          "content": "Text-Fabric models text as a graph of nodes (words, phrases, clauses, etc.) connected by edges and annotated with features. Comprehensive documentation is ideally written together with the dataset, but is frequently incomplete at release or becomes outdated when features change. Manual creation of cross-linked pages is laborious. Doc4TF solves this by extracting structural information (node names, feature names, data types, feature types, value frequencies) and descriptive metadata directly from the loaded TF dataset and emitting a ready-to-use, fully hyperlinked documentation set. Target users are Text-Fabric dataset creators and researchers who need accurate, up-to-date feature inventories."
         }
       ]
     },
@@ -30,7 +30,7 @@
       "parent": "Overview",
       "page_notes": [
         {
-          "content": ""
+          "content": "Prerequisites: Python ≥ 3.7, Jupyter Notebook environment (Anaconda recommended), and the text-fabric package (pip installable). Download CreateFeatureDoc.ipynb from the repository root, place it anywhere, and open it. The notebook guides the user through: (1) loading a chosen Text-Fabric dataset, (2) building an internal dictionary of relevant data, (3) writing one descriptive file per feature, and (4) generating the four index pages. Output can be Markdown (default, Text-Fabric standard) or HTML. Markdown can be viewed on GitHub or via a browser extension such as markdown-viewer; HTML files open directly in any browser. An example output set is provided in the results/ directory."
         }
       ]
     },
@@ -39,7 +39,7 @@
       "purpose": "Overview of the Doc4TF system architecture: the ETL pipeline, the central featureDict data structure, and the two main tools. Links to child pages for each major component.",
       "page_notes": [
         {
-          "content": ""
+          "content": "Doc4TF follows a classic extract-transform-load pattern inside a Jupyter notebook. After the user loads a TF app/dataset, the notebook builds a central Python dictionary (featureDict) that aggregates feature metadata, value frequencies, node-type associations, and descriptions. From this dictionary it generates the per-feature pages and the four index pages. A second, independent notebook (tools/determineDeltaBetweenVersions.ipynb) performs a Load-Extract-Compare-Report cycle between two dataset versions and produces an interactive HTML delta report. Both notebooks are self-contained and do not require installation beyond Text-Fabric and standard scientific Python packages."
         }
       ]
     },
@@ -49,7 +49,7 @@
       "parent": "Core Architecture",
       "page_notes": [
         {
-          "content": ""
+          "content": "CreateFeatureDoc.ipynb is the main entry point (current version 0.5.2). Key configuration cells let the user set the target dataset, output directory, output format (Markdown or HTML), table truncation limits, page titles, and CSS styling. After loading the TF dataset the notebook constructs featureDict by iterating over all features, recording data type, feature type (node/edge), frequency lists, and any embedded description metadata. Helper functions handle sorting, anchor generation for cross-links, frequency-table truncation, and writing of individual .md or .html files. Previous versions of the notebook (0.2–0.5.1) are preserved in previous_versions/ for historical reference."
         }
       ]
     },
@@ -59,7 +59,7 @@
       "parent": "Core Architecture",
       "page_notes": [
         {
-          "content": ""
+          "content": "Primary configuration variables exposed in the notebook include resultLocation (output directory), typeOutput ('md' or 'html'), tableLimit (maximum rows shown in frequency tables before truncation), customPageTitle, and htmlStyle (CSS for HTML mode). Markdown is the default and matches the conventional format used by Text-Fabric feature documentation. HTML mode produces self-contained pages that can be opened locally without further processing. The notebook includes special handling for feature names containing spaces or other characters that would break file-system or Markdown link syntax."
         }
       ]
     },
@@ -69,7 +69,7 @@
       "parent": "Core Architecture",
       "page_notes": [
         {
-          "content": ""
+          "content": "Core processing functions include loading the dataset via Text-Fabric’s use() API, iterating over features with processFeature(), extracting descriptions from metadata with getFeatureDescription(), determining data types with setDataType(), and building frequency lists (freqList). Frequency tables are truncated at a configurable limit and a note is emitted when truncation occurs. The resulting data populate both the per-feature pages and the four index pages, ensuring that every link is generated consistently from the same source of truth."
         }
       ]
     },
@@ -79,7 +79,7 @@
       "parent": "Core Architecture",
       "page_notes": [
         {
-          "content": ""
+          "content": "tools/determineDeltaBetweenVersions.ipynb is a companion notebook that loads two Text-Fabric datasets (or two versions of the same dataset), extracts their feature dictionaries, and produces a detailed comparison. It reports differences in feature presence, value sets, node-type associations, and numeric ranges. The output is an interactive HTML report that can be explored in a browser and saved for documentation or regression-testing purposes. Older versions of the delta tool are kept under tools/older_versions/."
         }
       ]
     },
@@ -88,7 +88,7 @@
       "purpose": "Overview of the documentation artifacts produced by Doc4TF: the four index pages and the per-feature pages. Links to child pages describing the index structure and the sample results directory.",
       "page_notes": [
         {
-          "content": ""
+          "content": "A successful run produces two families of files: (1) four index pages (featuresbyname, featuresbynodetype, featuresbydatatype, featuresbytype) that list every feature with links, and (2) one dedicated page per feature containing metadata tables, the description taken from the dataset’s own metadata, and per-node-type frequency tables with examples. The results/ directory of the repository contains a complete, ready-to-browse example generated for the Nestle 1904 Greek New Testament (version 0.5.9 of that dataset)."
         }
       ]
     },
@@ -98,7 +98,7 @@
       "parent": "Generated Output",
       "page_notes": [
         {
-          "content": ""
+          "content": "The four index pages are: featuresbyname.md (alphabetical), featuresbynodetype.md (grouped by node type such as word, clause, sentence), featuresbydatatype.md (grouped by Integer/String/etc.), and featuresbytype.md (Node vs Edge features). Each entry is a hyperlink to the corresponding per-feature page and also contains short summary columns (feature type, data type, description snippet, example values). All pages are regenerated from the same featureDict on every run, guaranteeing consistency of links and content."
         }
       ]
     },
@@ -108,7 +108,7 @@
       "parent": "Generated Output",
       "page_notes": [
         {
-          "content": ""
+          "content": "Each feature page (e.g., lemma.md, morph.md, book.md) contains: a header identifying the dataset and Doc4TF version, a metadata table (feature type, data type, description), the full description taken from the TF feature’s metadata, and one or more frequency tables broken down by node type. Tables are truncated when they exceed the configured limit and a note is added. A footer records the generation date and the exact Doc4TF version used. The results/ directory of the repository serves as the canonical worked example."
         }
       ]
     },
@@ -117,7 +117,7 @@
       "purpose": "Overview of the Jekyll-based GitHub Pages site under docs/: theme, configuration, layout, and asset pipeline. Links to child pages for configuration and front-end details.",
       "page_notes": [
         {
-          "content": ""
+          "content": "The docs/ directory is published as a GitHub Pages site (https://tonyjurg.github.io/Doc4TF/). It uses the pages-themes/minimal@v0.2.0 remote theme together with the jekyll-remote-theme, jekyll-sitemap and jekyll-seo-tag plugins. Content consists of three main Markdown pages (about, usage, legal) plus supporting assets and a presentation folder. The site provides a polished public face for the project while the generated feature documentation itself lives in the results/ tree or is produced by the user."
         }
       ]
     },
@@ -127,7 +127,7 @@
       "parent": "Documentation Website (GitHub Pages)",
       "page_notes": [
         {
-          "content": ""
+          "content": "docs/_config.yml sets: remote_theme: pages-themes/minimal@v0.2.0; plugins: jekyll-remote-theme, jekyll-sitemap, jekyll-seo-tag; title: Doc4TF; description: Python script running in Jupyter Notebook to create feature documentation set for Text-Fabric; keywords: Text-Fabric, feature documentation, dataset exploration; show_downloads: true."
         }
       ]
     },
@@ -137,7 +137,7 @@
       "parent": "Documentation Website (GitHub Pages)",
       "page_notes": [
         {
-          "content": ""
+          "content": "The default layout (docs/_layouts/default.html) injects page content via Liquid, provides a navigation sidebar linking to About, Using Doc4TF, Legal, the Academia.edu descriptive paper, the GitHub repository, and the latest release. It includes SEO meta tags, favicon references, the asset pipeline under docs/assets/, and a mobile viewport scale-fix. Supporting images and presentation materials live under docs/assets and docs/ppt."
         }
       ]
     },
@@ -146,7 +146,7 @@
       "purpose": "Overview of the project's evolution, previous notebook versions, issue templates, and how to contribute. Links to child pages for version history and contribution guidelines.",
       "page_notes": [
         {
-          "content": ""
+          "content": "The repository maintains a clear version history of the main notebook (previous_versions/ contains CreateFeatureDoc 0.2 through 0.5.1) and of the delta tool (tools/older_versions/). Current release is 0.5.2 (July 2024). Contribution is welcomed via standard GitHub pull requests and the issue templates provided under .github/ISSUE_TEMPLATE/."
         }
       ]
     },
@@ -156,7 +156,7 @@
       "parent": "Version History and Contributing",
       "page_notes": [
         {
-          "content": ""
+          "content": "previous_versions/ archives CreateFeatureDoc(0_2).ipynb … CreateFeatureDoc(0_5_1).ipynb. The delta tool’s earlier incarnations reside in tools/older_versions/. Each successive release refined the featureDict construction, improved frequency-table handling, added HTML output, strengthened cross-linking, and polished the user-facing configuration cells. The current 0.5.2 notebook is the recommended starting point."
         }
       ]
     },
@@ -166,7 +166,7 @@
       "parent": "Version History and Contributing",
       "page_notes": [
         {
-          "content": ""
+          "content": "Bug reports and feature requests should be filed through the GitHub issue templates located in .github/ISSUE_TEMPLATE/. Pull requests that improve documentation generation, add test coverage (tests/), or enhance the delta tool are welcome. Because the core logic lives in a single notebook, contributors are encouraged to keep cells well-commented and to update the corresponding pages under docs/ when behaviour changes."
         }
       ]
     },
@@ -175,7 +175,7 @@
       "purpose": "Covers the CC BY 4.0 license, attribution requirements, DOI/Zenodo citation, and the 'as-is' warranty disclaimer.",
       "page_notes": [
         {
-          "content": ""
+          "content": "Doc4TF is released under the Creative Commons Attribution 4.0 International license (CC BY 4.0). The software is provided “as-is” without warranty of any kind. Attribution must be given in a reasonable manner (GitHub URL or Zenodo DOI) and must not imply endorsement by the licensor. Full licence text is in LICENCE.md and summarised on the Legal page of the documentation site."
         }
       ]
     },
@@ -185,7 +185,7 @@
       "parent": "Legal and Citation",
       "page_notes": [
         {
-          "content": ""
+          "content": "Under CC BY 4.0 users are free to download, process, copy, modify and use the software (including building new applications) provided they give appropriate attribution and do not apply additional legal or technological restrictions. The licensor cannot revoke these freedoms as long as the license terms are followed. The standard “AS IS” disclaimer of all warranties and limitation of liability applies."
         }
       ]
     },
@@ -195,7 +195,7 @@
       "parent": "Legal and Citation",
       "page_notes": [
         {
-          "content": ""
+          "content": "Preferred citation (from CITATION.cff and Zenodo):\n\nJurg, T. (2024). Doc4TF – Automatic generation of Text-Fabric feature documentation (Version 0.5.2). Zenodo. https://doi.org/10.5281/zenodo.12705876\n\nAlternatively: Jurg, T. (2024). Doc4TF. Available on GitHub: https://github.com/tonyjurg/Doc4TF\n\nAuthor ORCID: 0000-0002-0343-1346. A descriptive working paper is available on Academia.edu. BibTeX is also provided in the repository README."
         }
       ]
     },
@@ -204,7 +204,7 @@
       "purpose": "Definitions of all codebase-specific terms, Text-Fabric domain concepts, abbreviations, and jargon that an onboarding engineer needs to understand Doc4TF. Each entry includes code pointers.",
       "page_notes": [
         {
-          "content": ""
+          "content": "Key terms:\n- Text-Fabric (TF): Python library and framework for graph-based analysis of structured textual data, especially ancient languages.\n- Feature: Named annotation attached to nodes or edges (e.g., lemma, morph, otype).\n- Node type / otype: Category of textual unit (word, phrase, clause, sentence, verse, etc.).\n- Edge feature: Feature that relates two nodes (e.g., parent, oslots).\n- featureDict: Internal Python dictionary built by CreateFeatureDoc that holds all metadata and frequency data used to generate pages.\n- Index pages: The four overview Markdown/HTML files (by name, by node type, by data type, by feature type).\n- Delta tool: tools/determineDeltaBetweenVersions.ipynb – compares two TF dataset versions.\n- Nestle 1904 example: The sample documentation set stored in results/, generated from a Greek New Testament TF dataset."
         }
       ]
     }
